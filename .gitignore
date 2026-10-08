@@ -1,0 +1,7 @@
+outputs/tables/
+*.parquet
+__pycache__/
+*.pyc
+.DS_Store
+._*
+.venv/
