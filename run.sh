@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Full pipeline of the basketball entry. Needs: the movesync package installed,
 # the SkillCorner basketball open data (SKILLCORNER_BASKETBALL=<.../opendata-basketball/data>,
 # default ../opendata-basketball-main/data). Runtime on a laptop: ~15 min.
