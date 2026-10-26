@@ -1,14 +1,14 @@
 # Who moves whom: the ball moves the defence, the floor moves the ball
 
-*Analytics Cup 2.0 entry, basketball (Liga Endesa ACB 2025/26, SkillCorner open data, 10 games). One sentence: from broadcast tracking we read, for every pair of players, who moved first, and the answer follows the ball with a precision that SkillCorner's own event tables let us verify.*
+*Analytics Cup 2.0 entry, basketball (Liga Endesa ACB 2025/26, SkillCorner open data, 10 games). From broadcast tracking alone, for every pair of players, it reads who moved first, and the answer follows the ball with a precision that SkillCorner's own event tables make verifiable.*
 
 ## The question
 
-In a possession, who reacts to whom? The intuition is that the ball handler dictates and defenders respond. But five players move at once off the ball, and a pass goes to a player who has already moved. We measure the direction of precedence between every pair and test it against the Game Intelligence tables: who is guarding whom, who is dribbling, driving, screening, closing out.
+In a possession, who reacts to whom? The intuition is that the ball handler dictates and defenders respond. But five players move at once off the ball, and a pass goes to a player who has already moved. This entry measures the direction of precedence between every pair and tests it against the Game Intelligence tables: who is guarding whom, who is dribbling, driving, screening, closing out.
 
 ## The method in one paragraph
 
-For every pair we compare directions of motion over a 2 s window, allowing a delay of up to ±2 s. When the directions align almost perfectly (correlation ≥ 0.99) the pair is in a *highly correlated segment*, and the sign of the best delay says who moved first (Marcelino et al., 2020). Inside any interval from the event tables (a matchup, a touch, a drive) we count how often the first-named player moved first: the **lead share**, with chance exactly 0.5. The `movesync` package does this with one kernel for SkillCorner's basketball (25 fps) and football (10 fps) data, and for anything kloppy can load.
+For every pair, directions of motion are compared over a 2 s window, allowing a delay of up to ±2 s. When the directions align almost perfectly (correlation ≥ 0.99) the pair is in a *highly correlated segment*, and the sign of the best delay says who moved first (Marcelino et al., 2020). Inside any interval from the event tables (a matchup, a touch, a drive) the **lead share** is how often the first-named player moved first, with chance exactly 0.5. The `movesync` package does this with one kernel for SkillCorner's basketball (25 fps) and football (10 fps) data, and for anything kloppy can load.
 
 What is new relative to the 2020 paper, which used five football matches of stadium tracking: the direction of the delay as the primary quantity, event-anchored dyads as ground truth, a null model that keeps each player's own movement and destroys the coupling, and a second sport. Broadcast tracking is heavily smoothed, so the *amount* of synchrony is only modestly above chance and is never used as a headline; the *direction* survives the null and is what every number below rests on.
 
@@ -16,7 +16,7 @@ What is new relative to the 2020 paper, which used five football matches of stad
 
 *Figure 1. A drive. An arrow points to the player who moves first (ringed); its tail is the player who follows. Only runs of 2 s or more are drawn.*
 
-## What we found (10 games, 95% CI clustered by game; chance 0.50)
+## Findings (10 games, 95% CI clustered by game; chance 0.50)
 
 **The more the ball is in your hands, the more you move the defence (Fig. 2A).** A driver moves their defender first 91% of the synchronous time [87, 94]; a dribbler 77% [75, 79]; any attacker against the defender assigned to them 68% [67, 70], with a mean reaction delay of 0.15 s. A screener moves the screener's defender 60% [55, 66]. A defender closing out is reacting to the ball handler 77% of the time [65, 90].
 
@@ -30,7 +30,7 @@ What is new relative to the 2020 paper, which used five football matches of stad
 
 ## In practice
 
-The matchup, drive and closeout tables say *what* happened; the delay sign says *who initiated it*, at 25 fps, with a reaction time attached. That is a defensive-reactivity number per player (who gets moved, who moves), a check on screen quality (did the screener actually move the defender), and a description of offensive flow (the ball follows the floor). Two things it does not do, and we checked. Moving the defender in the 3 s before a shot does not predict contest level, closest-defender distance or SkillCorner's shot quality (r between −0.01 and −0.08 over 344 to 362 shots): who initiates and how good the shot is are different questions. And precedence is not causation: the pass that reaches a player is one reason the receiver moves last. Across 27 detector settings (window, threshold, delay range) the attacker-leads share stays between 0.63 and 0.74, and 0.65 when extrapolated positions are included (`outputs/analysis/sensitivity*.csv`).
+The matchup, drive and closeout tables say *what* happened; the delay sign says *who initiated it*, at 25 fps, with a reaction time attached. That is a defensive-reactivity number per player (who gets moved, who moves), a check on screen quality (did the screener actually move the defender), and a description of offensive flow (the ball follows the floor). Two things it does not do, and this was checked. Moving the defender in the 3 s before a shot does not predict contest level, closest-defender distance or SkillCorner's shot quality (r between −0.01 and −0.08 over 344 to 362 shots): who initiates and how good the shot is are different questions. And precedence is not causation: the pass that reaches a player is one reason the receiver moves last. Across 27 detector settings (window, threshold, delay range) the attacker-leads share stays between 0.63 and 0.74, and 0.65 when extrapolated positions are included (`outputs/analysis/sensitivity*.csv`). Any other question is three lines away: `notebooks/ask_a_new_question.ipynb` turns any event table into anchors and runs them over the 10 games from a coupling cache.
 
 ## Reproduce
 
