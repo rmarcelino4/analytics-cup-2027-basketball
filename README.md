@@ -36,7 +36,7 @@ The matchup, drive and closeout tables say *what* happened; the delay sign says 
 
 ```bash
 git clone https://github.com/rmarcelino4/analytics-cup-2027-basketball.git && cd analytics-cup-2027-basketball
-python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt   # includes the vendored movesync package
+python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 python -m movesync.fetch_data --dest data --basketball    # SkillCorner open data, ~340 MB
 export SKILLCORNER_BASKETBALL=$PWD/data/opendata-basketball/data
 ./run.sh      # dyad analysis, split-half, shots check, figure 2, animation (~15 min on a laptop)
