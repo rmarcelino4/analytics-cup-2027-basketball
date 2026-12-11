@@ -18,7 +18,7 @@ New relative to the 2020 paper: the direction of the delay as the primary quanti
 
 ## What was found (10 games, 95% CI clustered by game; chance 0.50)
 
-**The more the ball is in your hands, the more you move the defence (Fig. 2A).** A driver moves their defender first 91% of the synchronous time [87, 94]; a dribbler 77% [75, 79]; any attacker against the defender assigned to them 68% [67, 70], with a mean reaction delay of 0.15 s. A screener moves the screener's defender 60% [55, 66]. A defender closing out is reacting to the ball handler 77% of the time [65, 90].
+**The more the ball is in your hands, the more you move the defence (Fig. 2A).** A driver moves their defender first 91% of the synchronous time [87, 94]; a dribbler 77% [75, 79]; any attacker against the defender assigned to them 68% [67, 69], with a mean reaction delay of 0.15 s. A screener moves the screener's defender 60% [55, 66]. A defender closing out is reacting to the ball handler 77% of the time [65, 90].
 
 **The player who receives a pass is the last to move.** Against teammates, a player who has just caught the ball and not dribbled moves first only 38% of the time [33, 43]; against the other defenders, 33% [26, 41]. By the time the ball arrives, the rest of the floor has already reacted to the pass. While dribbling, the handler neither leads nor follows teammates (49%).
 
