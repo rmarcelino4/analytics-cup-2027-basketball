@@ -8,7 +8,7 @@ Deadline: submissions close **2026-12-19 00:01 UTC** (01:01 in Lisbon). Target: 
 | Sport | Basketball (Liga Endesa ACB 2025/26) |
 | Title | Who moves whom: the ball moves the defence, the floor moves the ball |
 | Team | Rui Marcelino (individual) |
-| YouTube video (≤ 3 min, voiced by the author; updated requirement of 10 Nov 2026) | https://youtu.be/... |
+| YouTube video (≤ 3 min, voiced by the author; updated requirement of 10 Nov 2026) | https://youtu.be/hHX7Qtvs16A |
 | Public GitHub repository | https://github.com/rmarcelino4/analytics-cup-2027-basketball |
 | Licence | MIT (`LICENSE.md`) |
 | Method package | https://github.com/rmarcelino4/movesync (also vendored in `vendor/movesync`) |
